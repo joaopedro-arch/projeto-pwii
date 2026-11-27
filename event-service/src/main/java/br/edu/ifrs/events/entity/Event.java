@@ -1,4 +1,3 @@
-
 package br.edu.ifrs.events.entity;
 
 import jakarta.persistence.*;
