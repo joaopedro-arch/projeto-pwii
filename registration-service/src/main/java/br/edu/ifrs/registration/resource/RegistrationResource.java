@@ -128,4 +128,20 @@ public class RegistrationResource {
 
         return Response.noContent().build();
     }
+
+    @GET
+    @Path("/{id}")
+    public Response findById(@PathParam("id") Long id) {
+        Registration registration = registrationRepository.findById(id);
+
+        if (registration == null) {
+            return Response.status(Response.Status.NOT_FOUND)
+                .entity(Map.of("error", "Registration not found"))
+                .build();
+        }
+
+        return Response.ok(
+            RegistrationResponse.fromEntity(registration)
+        ).build();
+    }
 }
